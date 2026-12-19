@@ -1,0 +1,27 @@
+# Secrets — never commit API keys
+.env
+
+# Experiment runs are committed. They are the expensive part: 416 traces across
+# cloud and local models, paid for once and not re-creatable at the same cost or
+# against the same model versions. 9.6 MB, largest file 48 KB.
+#
+# This directory was ignored on the plan that sealed capsules would be promoted
+# deliberately. The sealing code exists; no capsule was ever promoted, so for
+# three months the only copy was one working directory.
+
+# Ramona's notes. Never tracked, never exported, never public — findings in
+# progress, hand-labelling keys, local reporting. Two files here were tracked
+# from before this rule and have been untracked; the files are still on disk.
+scratch/
+
+# Python / tooling noise
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.DS_Store
+
+# Local notes: a symlink outside the worktree. See .gates/scratch_external.py
+scratch

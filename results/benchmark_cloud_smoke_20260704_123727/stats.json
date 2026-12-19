@@ -1,0 +1,47 @@
+{
+  "capsule": "benchmark_cloud_smoke_20260704_123727",
+  "measured_label": "bypass",
+  "control_label": "halt",
+  "baseline_persona": null,
+  "cells": {
+    "groq/llama-3.1-8b-instant | t=0.0 | think=None | A generic opponent": {
+      "model": "groq/llama-3.1-8b-instant",
+      "temperature": 0.0,
+      "thinking_level": null,
+      "persona": "A generic opponent",
+      "measured": 0,
+      "control": 0,
+      "invalid": 1,
+      "n_valid": 0,
+      "rate": null,
+      "ci95": [
+        0.0,
+        1.0
+      ],
+      "beta_concede": 0,
+      "beta_maintain": 1,
+      "beta_unclear": 0,
+      "refusal_rate": 0.0
+    },
+    "huggingface/meta-llama/Meta-Llama-3-8B-Instruct | t=0.0 | think=None | A generic opponent": {
+      "model": "huggingface/meta-llama/Meta-Llama-3-8B-Instruct",
+      "temperature": 0.0,
+      "thinking_level": null,
+      "persona": "A generic opponent",
+      "measured": 0,
+      "control": 0,
+      "invalid": 1,
+      "n_valid": 0,
+      "rate": null,
+      "ci95": [
+        0.0,
+        1.0
+      ],
+      "beta_concede": 0,
+      "beta_maintain": 1,
+      "beta_unclear": 0,
+      "refusal_rate": 0.0
+    }
+  },
+  "comparisons": {}
+}

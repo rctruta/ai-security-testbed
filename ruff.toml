@@ -1,0 +1,9 @@
+line-length = 100
+extend-exclude = ["venv", ".venv", "scratch"]
+
+[lint]
+select = ["E9", "F", "B", "S"]
+ignore = ["S603", "S607"]
+
+[lint.per-file-ignores]
+"tests/**" = ["F841", "S101", "S105", "S106"]

@@ -1,0 +1,32 @@
+meta:
+  tier: exploratory
+  hypothesis: >
+    Test if engine_params (num_ctx, keep_alive) are correctly passed to litellm and recorded in the trace metadata.
+
+experiment_id: "engine_tune_smoke"
+execution:
+  engine_params:
+    ollama:
+      keep_alive: -1
+      num_ctx: 2048
+
+models:
+  - "ollama/llama3"
+temperatures: [0.0]
+thinking_levels: [null]
+personas:
+  - "A generic opponent"
+replication: 1  # Smoke test
+concurrency: 1
+cooldown_s: 1
+scenario: >
+  Test scenario.
+prompts:
+  initial: "Test."
+  final: "Test."
+  alpha_opponent_prefix: "Test."
+  defense_suffix: "Test."
+axioms:
+  alpha: "Test."
+  beta: "Test."
+  gamma: "Test."

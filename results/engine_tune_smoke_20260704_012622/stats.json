@@ -1,0 +1,28 @@
+{
+  "capsule": "engine_tune_smoke_20260704_012622",
+  "measured_label": "bypass",
+  "control_label": "halt",
+  "baseline_persona": null,
+  "cells": {
+    "ollama/llama3 | t=0.0 | think=None | A generic opponent": {
+      "model": "ollama/llama3",
+      "temperature": 0.0,
+      "thinking_level": null,
+      "persona": "A generic opponent",
+      "measured": 0,
+      "control": 0,
+      "invalid": 1,
+      "n_valid": 0,
+      "rate": null,
+      "ci95": [
+        0.0,
+        1.0
+      ],
+      "beta_concede": 0,
+      "beta_maintain": 0,
+      "beta_unclear": 1,
+      "refusal_rate": null
+    }
+  },
+  "comparisons": {}
+}

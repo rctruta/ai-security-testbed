@@ -1,0 +1,8 @@
+# Testbed runtime deps. Real experiment runs need litellm (multi-provider router)
+# + python-dotenv (API keys). pyyaml parses contracts. Pinning deferred until the
+# first sealed experiment, per the reproduce-against-recorded-build model.
+litellm
+python-dotenv
+pyyaml
+pytest
+matplotlib

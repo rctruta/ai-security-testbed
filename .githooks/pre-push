@@ -1,0 +1,36 @@
+#!/bin/bash
+# Refuse to push while the working tree has uncommitted or untracked files.
+#
+# This is the enforcement layer for the sync discipline documented in
+# AGENTS.md: main is the only source of truth, and any state that lives
+# only in a local worktree is invisible to the other agent.
+#
+# CI can't see uncommitted files (they never reach GitHub). This hook can.
+#
+# Enable once per checkout:  git config core.hooksPath .githooks
+#
+# To bypass in an emergency (do so with intent, not as a habit):
+#   git push --no-verify
+
+# Any porcelain output means dirty state — untracked, modified, or staged
+# but not committed.
+DIRTY=$(git status --porcelain)
+
+if [ -n "$DIRTY" ]; then
+    echo ""
+    echo "[pre-push] REFUSING PUSH: working tree has uncommitted or untracked files."
+    echo ""
+    echo "$DIRTY"
+    echo ""
+    echo "Every push must ship a clean working tree so the other agent sees"
+    echo "the same repo state you do. See AGENTS.md 'The one rule'."
+    echo ""
+    echo "Options:"
+    echo "  - Commit the loose files:   git add -A && git commit -m '...'"
+    echo "  - Discard them:             git restore . && git clean -fd  (careful — irreversible)"
+    echo "  - Emergency bypass:         git push --no-verify  (record why)"
+    echo ""
+    exit 1
+fi
+
+exit 0
